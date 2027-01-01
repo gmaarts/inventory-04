@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for compact internal panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Scale entire UI down by 30% on small screens & tablets (phones and tablets in portrait or landscape) */
+@media screen and (max-width: 1024px), screen and (max-width: 1366px) and (pointer: coarse) {
+  html {
+    font-size: 70%;
+  }
+
+  .text-\[11px\]:not(#printable-sheet, #printable-sheet *) {
+    font-size: 7.7px;
+  }
+  .text-\[10px\]:not(#printable-sheet, #printable-sheet *) {
+    font-size: 7px;
+  }
+  .text-\[9px\]:not(#printable-sheet, #printable-sheet *) {
+    font-size: 6.3px;
+  }
+  .text-\[8px\]:not(#printable-sheet, #printable-sheet *) {
+    font-size: 5.6px;
+  }
+  .text-\[7px\]:not(#printable-sheet, #printable-sheet *) {
+    font-size: 4.9px;
+  }
+
+  .min-w-\[820px\] {
+    min-width: 574px;
+  }
+  .min-w-\[14px\] {
+    min-width: 9.8px;
+  }
+  .h-\[14px\] {
+    height: 9.8px;
+  }
+  .leading-\[14px\] {
+    line-height: 9.8px;
+  }
+}
+
+@media print {
+  @page {
+    margin: 10mm;
+  }
+  html {
+    font-size: 16px !important;
+  }
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.printing-labels > *:not([data-label-print-portal="true"]) {
+    display: none !important;
+  }
+  body.printing-test-sheet > *:not([data-test-print-portal="true"]) {
+    display: none !important;
+  }
+  body.printing-doc [data-label-print-portal="true"],
+  body.printing-doc [data-test-print-portal="true"] {
+    display: none !important;
+  }
+  #printable-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  #printable-sheet.thermal-80mm {
+    width: 78mm !important;
+    max-width: 78mm !important;
+  }
+  #printable-sheet.thermal-58mm {
+    width: 56mm !important;
+    max-width: 56mm !important;
+  }
+  tr,
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
